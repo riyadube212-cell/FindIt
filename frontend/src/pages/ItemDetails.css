@@ -1,0 +1,131 @@
+
+.details-page {
+  min-height: 85vh;
+  padding: 55px 8%;
+  background: #f7f2ea;
+  box-sizing: border-box;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #795744;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.back-link:hover {
+  color: #382d27;
+}
+
+.details-card {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  background: #fcfaf6;
+  border: 1px solid #e9dfd1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(56, 45, 39, 0.07);
+}
+
+.details-visual {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9dfd1;
+  font-size: 100px;
+}
+
+.details-content {
+  padding: 40px;
+}
+
+.details-status {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.details-status.lost {
+  background: #f5dfd5;
+  color: #a64f36;
+}
+
+.details-status.found {
+  background: #e7eee3;
+  color: #426044;
+}
+
+.details-content h1 {
+  margin: 20px 0 12px;
+  color: #382d27;
+  font-family: Georgia, serif;
+  font-size: 30px;
+}
+
+.details-description {
+  color: #76685e;
+  line-height: 1.7;
+}
+
+.details-info {
+  margin: 25px 0;
+  color: #514137;
+  line-height: 2;
+}
+
+.claim-button {
+  padding: 13px 22px;
+  background: #795744;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.claim-button:hover {
+  background: #604332;
+}
+
+.claim-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 650px) {
+  .details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .details-visual {
+    min-height: 220px;
+  }
+
+  .details-content {
+    padding: 25px;
+  }
+}
+
+.claim-card {
+  max-width: 650px;
+  margin: 35px auto;
+}
+
+.claim-card h2 {
+  color: #382d27;
+  font-family: Georgia, serif;
+  margin-top: 0;
+}
+
+.claim-card > p {
+  color: #76685e;
+  margin-bottom: 25px;
+}

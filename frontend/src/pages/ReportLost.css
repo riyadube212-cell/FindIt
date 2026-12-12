@@ -1,0 +1,124 @@
+
+.report-page {
+  min-height: 100vh;
+  padding: 55px 20px 70px;
+  background: #f7f2ea;
+  box-sizing: border-box;
+}
+
+.report-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.report-heading span {
+  color: #956f56;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.report-heading h1 {
+  color: #382d27;
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.report-heading p {
+  color: #76685e;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.report-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 38px;
+  background: #fcfaf6;
+  border: 1px solid #e9dfd1;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(56, 45, 39, 0.07);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: #514137;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  box-sizing: border-box;
+  border: 1px solid #dfd2c3;
+  border-radius: 8px;
+  background: #faf7f1;
+  color: #382d27;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #956f56;
+  box-shadow: 0 0 0 3px rgba(149, 111, 86, 0.10);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a69a8e;
+}
+
+.report-submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: #795744;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.report-submit-btn:hover {
+  background: #604332;
+}
+
+.success-message {
+  margin-top: 20px;
+  padding: 12px;
+  background: #e7eee3;
+  color: #426044;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+@media (max-width: 550px) {
+  .report-card {
+    padding: 25px 20px;
+  }
+
+  .report-heading h1 {
+    font-size: 30px;
+  }
+}

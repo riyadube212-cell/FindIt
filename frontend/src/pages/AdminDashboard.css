@@ -1,0 +1,47 @@
+
+.admin-dashboard {
+  min-height: 80vh;
+  padding: 40px 7%;
+  background: #f7f2ea;
+  color: #382d27;
+}
+
+.admin-dashboard h1 {
+  margin-bottom: 10px;
+}
+
+.admin-claims-list {
+  display: grid;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.admin-claim-card {
+  background: #fffaf2;
+  border: 1px solid #e9dfd1;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.admin-claim-card h3 {
+  margin-top: 0;
+}
+
+.admin-claim-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.admin-claim-actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #795744;
+  color: white;
+  cursor: pointer;
+}
+
+.admin-claim-actions button:hover {
+  background: #382d27;
+}
