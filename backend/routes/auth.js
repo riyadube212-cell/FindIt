@@ -1,10 +1,7 @@
 
 const express = require('express')
 const bcrypt = require('bcrypt')
-const jwt = require('jsonwebtoken')
 const db = require('../db')
-
-require('dotenv').config()
 
 const router = express.Router()
 
@@ -34,23 +31,23 @@ router.post('/register', async (req, res) => {
                     })
                 }
 
-                console.log(err)
+                console.log('Registration Error:', err)
 
                 return res.status(500).json({
                     message: 'Registration failed'
                 })
             }
 
-            res.status(201).json({
+            return res.status(201).json({
                 message: 'Registration successful',
                 userId: result.insertId
             })
         })
 
     } catch (error) {
-        console.log(error)
+        console.log('Registration Error:', error)
 
-        res.status(500).json({
+        return res.status(500).json({
             message: 'Server error'
         })
     }
@@ -58,6 +55,9 @@ router.post('/register', async (req, res) => {
 
 // LOGIN
 router.post('/login', (req, res) => {
+
+    console.log('LOGIN ROUTE HIT:', req.body.email)
+
     const { email, password } = req.body
 
     if (!email || !password) {
@@ -71,14 +71,16 @@ router.post('/login', (req, res) => {
     db.query(sql, [email], async (err, results) => {
         try {
             if (err) {
-                console.log(err)
+                console.log('Login Database Error:', err)
 
                 return res.status(500).json({
-                    message: 'Login failed'
+                    message: 'Database error during login'
                 })
             }
 
             if (results.length === 0) {
+                console.log('User not found:', email)
+
                 return res.status(401).json({
                     message: 'Invalid email or password'
                 })
@@ -92,25 +94,17 @@ router.post('/login', (req, res) => {
             )
 
             if (!isMatch) {
+                console.log('Password does not match')
+
                 return res.status(401).json({
                     message: 'Invalid email or password'
                 })
             }
 
-            const token = jwt.sign(
-                {
-                    id: user.id,
-                    role: user.role
-                },
-                process.env.JWT_SECRET,
-                {
-                    expiresIn: '1d'
-                }
-            )
+            console.log('Login successful:', email)
 
-            res.status(200).json({
+            return res.status(200).json({
                 message: 'Login successful',
-                token,
                 user: {
                     id: user.id,
                     name: user.name,
@@ -120,10 +114,10 @@ router.post('/login', (req, res) => {
             })
 
         } catch (error) {
-            console.log(error)
+            console.log('Login Error:', error)
 
-            res.status(500).json({
-                message: 'Login failed'
+            return res.status(500).json({
+                message: 'Server error during login'
             })
         }
     })

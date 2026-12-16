@@ -12,36 +12,40 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    setMessage('')
 
     try {
-      const response = await fetch('http://localhost:5000/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          email,
-          password
-        })
-      })
+      const response = await fetch(
+        'http://localhost:5000/api/auth/login',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email,
+            password
+          })
+        }
+      )
 
       const data = await response.json()
 
       if (!response.ok) {
-        setMessage(data.message)
+        setMessage(data.message || 'Login failed')
         return
       }
 
-      // Store logged-in user details
-      localStorage.setItem('user', JSON.stringify(data.user))
+      localStorage.setItem(
+        'user',
+        JSON.stringify(data.user)
+      )
 
-      setMessage(data.message)
-
-      // Navigate to Dashboard
+      setMessage('Login successful!')
       navigate('/dashboard')
 
     } catch (error) {
-      console.log(error)
+      console.error('Login Error:', error)
       setMessage('Unable to connect to server')
     }
   }
@@ -49,6 +53,7 @@ function Login() {
   return (
     <div className="auth-page">
       <div className="auth-card">
+
         <h1>Welcome Back</h1>
 
         <p className="auth-subtitle">
@@ -56,6 +61,7 @@ function Login() {
         </p>
 
         <form onSubmit={handleSubmit}>
+
           <label>Email Address</label>
           <input
             type="email"
@@ -77,6 +83,7 @@ function Login() {
           <button type="submit" className="auth-button">
             Login
           </button>
+
         </form>
 
         {message && <p>{message}</p>}
@@ -85,6 +92,7 @@ function Login() {
           Don't have an account?
           <Link to="/register"> Create Account</Link>
         </p>
+
       </div>
     </div>
   )
